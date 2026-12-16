@@ -1,0 +1,132 @@
+#:import THEME app.ui.theme.THEME
+
+<CartScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        canvas.before:
+            Color:
+                rgba: THEME.cream_bg
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        # Header
+        BoxLayout:
+            size_hint_y: None
+            height: '58dp'
+            padding: [10, 6]
+            canvas.before:
+                Color:
+                    rgba: THEME.surface_white
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+                Color:
+                    rgba: THEME.gold
+                Line:
+                    points: [self.x, self.y, self.right, self.y]
+                    width: 1.5
+
+            BackButton:
+                pos_hint: {'center_y': 0.5}
+                on_release: app.navigate_to("home")
+
+            Label:
+                text: "YOUR ORDER"
+                color: THEME.brown
+                bold: True
+                font_size: '17sp'
+                halign: 'center'
+                valign: 'middle'
+                text_size: self.size
+
+            Widget:
+                size_hint_x: None
+                width: '44dp'
+
+        # Table selector
+        BoxLayout:
+            size_hint_y: None
+            height: '48dp'
+            padding: [16, 6]
+            spacing: '10dp'
+            canvas.before:
+                Color:
+                    rgba: THEME.surface_muted
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+            Label:
+                text: "Serving Table:"
+                color: THEME.brown
+                bold: True
+                font_size: '13sp'
+                size_hint_x: 0.45
+                halign: 'left'
+                valign: 'middle'
+                text_size: self.size
+
+            Spinner:
+                id: table_spinner
+                text: root.selected_table
+                values: root.table_options
+                size_hint_x: 0.55
+                background_normal: ''
+                background_color: THEME.brown
+                color: 1, 1, 1, 1
+                bold: True
+                on_text: root.on_table_selected(self.text)
+
+        # Cart items list
+        ScrollView:
+            do_scroll_x: False
+            BoxLayout:
+                id: cart_items_container
+                orientation: 'vertical'
+                size_hint_y: None
+                height: self.minimum_height
+                padding: [0, 6]
+                spacing: '2dp'
+
+        # Footer
+        BoxLayout:
+            orientation: 'vertical'
+            size_hint_y: None
+            height: '115dp'
+            padding: [16, 10]
+            spacing: '10dp'
+            canvas.before:
+                Color:
+                    rgba: THEME.surface_white
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+            Label:
+                text: root.total_text
+                color: THEME.brown
+                font_size: '18sp'
+                bold: True
+                size_hint_y: None
+                height: '30dp'
+
+            BoxLayout:
+                spacing: '12dp'
+                Button:
+                    text: "Empty"
+                    background_normal: ''
+                    background_color: THEME.danger if root.has_items else THEME.disabled
+                    color: 1, 1, 1, 1
+                    bold: True
+                    disabled: not root.has_items
+                    on_release: root.clear_cart()
+
+                Button:
+                    text: "Place Order"
+                    background_normal: ''
+                    background_color: THEME.green if root.has_items else THEME.disabled
+                    color: 1, 1, 1, 1
+                    bold: True
+                    disabled: not root.has_items
+                    on_release: root.place_order()

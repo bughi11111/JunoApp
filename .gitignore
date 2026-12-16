@@ -1,19 +1,36 @@
-# Mediul virtual
+# Virtual environments
 .venv/
 venv/
 env/
+SDA/.venv/
 
-# Python cache
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Python cache & packaging
 __pycache__/
 *.py[cod]
 *$py.class
+.pytest_cache/
+build/
+dist/
+*.egg-info/
 
-# Kivy & Baze de date (dacă există)
+# Kivy & runtime data (anchored to repo root so app/assets/data/ is tracked)
 *.kv.pyc
 .kivy/
+/data/
+*.db
 *.sqlite3
+notificare_client.txt
 
-# Log-uri și fișiere sistem
+# IDE & OS
+.vscode/
+.idea/
+*.swp
 *.log
 .DS_Store
 Thumbs.db

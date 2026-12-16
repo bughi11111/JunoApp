@@ -1,0 +1,98 @@
+[
+  {
+    "id": "wine_white",
+    "category": "VINURI LA PAHAR",
+    "name": "Vin Alb (Crama Săptămânii)",
+    "price": 28,
+    "currency": "RON",
+    "description": "150ml, Selecție Săptămânală, Sec"
+  },
+  {
+    "id": "wine_rose",
+    "category": "VINURI LA PAHAR",
+    "name": "Vin Rosé (Crama Săptămânii)",
+    "price": 28,
+    "currency": "RON",
+    "description": "150ml, Selecție Săptămânală, Sec"
+  },
+  {
+    "id": "wine_red",
+    "category": "VINURI LA PAHAR",
+    "name": "Vin Roșu (Crama Săptămânii)",
+    "price": 28,
+    "currency": "RON",
+    "description": "150ml, Selecție Săptămânală, Sec"
+  },
+  {
+    "id": "bar_aperol",
+    "category": "BAR & COCKTAILS",
+    "name": "Aperol Spritz",
+    "price": 32,
+    "currency": "RON",
+    "description": "Aperol, Prosecco, Soda, Portocală"
+  },
+  {
+    "id": "bar_hugo",
+    "category": "BAR & COCKTAILS",
+    "name": "Hugo",
+    "price": 32,
+    "currency": "RON",
+    "description": "Sirop soc, Prosecco, Mentă, Lime"
+  },
+  {
+    "id": "bar_gin_tonic",
+    "category": "BAR & COCKTAILS",
+    "name": "Gin Tonic Premium",
+    "price": 38,
+    "currency": "RON",
+    "description": "Hendrick's, Apă Tonică, Castravete"
+  },
+  {
+    "id": "bar_lemonade",
+    "category": "BAR & COCKTAILS",
+    "name": "Limonadă Juno",
+    "price": 22,
+    "currency": "RON",
+    "description": "400ml, Mentă și Miere"
+  },
+  {
+    "id": "bar_espresso",
+    "category": "BAR & COCKTAILS",
+    "name": "Cafea Espresso",
+    "price": 12,
+    "currency": "RON",
+    "description": "100% Arabica"
+  },
+  {
+    "id": "food_cheese_platter",
+    "category": "FOOD (Gustări)",
+    "name": "Platou Brânzeturi locale",
+    "price": 58,
+    "currency": "RON",
+    "description": "Selecție de brânzeturi, nuci, fructe"
+  },
+  {
+    "id": "food_hummus",
+    "category": "FOOD (Gustări)",
+    "name": "Hummus Clasic",
+    "price": 34,
+    "currency": "RON",
+    "description": "Servit cu pită caldă și măsline"
+  },
+  {
+    "id": "food_zacusca",
+    "category": "FOOD (Gustări)",
+    "name": "Zacuscă de casă",
+    "price": 32,
+    "currency": "RON",
+    "description": "Rețetă tradițională, pâine prăjită"
+  },
+  {
+    "id": "food_chickpeas",
+    "category": "FOOD (Gustări)",
+    "name": "Năut copt",
+    "price": 18,
+    "currency": "RON",
+    "description": "Gustare crocantă cu mirodenii"
+  }
+]

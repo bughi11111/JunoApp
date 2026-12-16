@@ -1,0 +1,82 @@
+#:import THEME app.ui.theme.THEME
+
+<LoginScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: [36, 60, 36, 40]
+        spacing: '16dp'
+        canvas.before:
+            Color:
+                rgba: THEME.cream_bg
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        Image:
+            source: app.asset_image("logo.png")
+            size_hint_y: None
+            height: '110dp'
+            fit_mode: 'contain'
+
+        Label:
+            text: "JUNO WINE GARDEN"
+            color: THEME.brown
+            font_size: '20sp'
+            bold: True
+            size_hint_y: None
+            height: '32dp'
+
+        Label:
+            text: "Sign in to reserve tables & order"
+            color: THEME.text_secondary
+            font_size: '13sp'
+            size_hint_y: None
+            height: '22dp'
+
+        TextInput:
+            id: user_input
+            hint_text: "Username"
+            multiline: False
+            write_tab: False
+            size_hint_y: None
+            height: '46dp'
+            padding: [12, 12]
+            on_text_validate: pass_input.focus = True
+
+        TextInput:
+            id: pass_input
+            hint_text: "Password"
+            password: True
+            multiline: False
+            write_tab: False
+            size_hint_y: None
+            height: '46dp'
+            padding: [12, 12]
+            on_text_validate: root.handle_login(user_input.text, pass_input.text)
+
+        Label:
+            id: feedback_label
+            text: ""
+            color: THEME.danger
+            font_size: '13sp'
+            size_hint_y: None
+            height: '24dp'
+            halign: 'center'
+            text_size: self.size
+
+        PrimaryButton:
+            text: "LOG IN"
+            on_release: root.handle_login(user_input.text, pass_input.text)
+
+        Button:
+            text: "Don't have an account? Create one"
+            size_hint_y: None
+            height: '40dp'
+            background_normal: ''
+            background_color: 0, 0, 0, 0
+            color: THEME.green
+            bold: True
+            font_size: '14sp'
+            on_release: root.handle_register(user_input.text, pass_input.text)
+
+        Widget:

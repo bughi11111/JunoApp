@@ -1,0 +1,117 @@
+#:import THEME app.ui.theme.THEME
+
+<ReservationScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        canvas.before:
+            Color:
+                rgba: THEME.cream_bg
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        # Header
+        BoxLayout:
+            size_hint_y: None
+            height: '58dp'
+            padding: [10, 6]
+            canvas.before:
+                Color:
+                    rgba: THEME.surface_white
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+                Color:
+                    rgba: THEME.gold
+                Line:
+                    points: [self.x, self.y, self.right, self.y]
+                    width: 1.5
+
+            BackButton:
+                pos_hint: {'center_y': 0.5}
+                on_release: app.navigate_to("home")
+
+            Label:
+                text: "BOOK A TABLE"
+                color: THEME.brown
+                bold: True
+                font_size: '17sp'
+                halign: 'center'
+                valign: 'middle'
+                text_size: self.size
+
+            Widget:
+                size_hint_x: None
+                width: '44dp'
+
+        BoxLayout:
+            orientation: 'vertical'
+            padding: [16, 12]
+            spacing: '10dp'
+
+            Label:
+                text: "TIME SLOT"
+                color: THEME.brown
+                bold: True
+                font_size: '12sp'
+                size_hint_y: None
+                height: '20dp'
+                halign: 'left'
+                text_size: self.size
+
+            ScrollView:
+                size_hint_y: None
+                height: '46dp'
+                do_scroll_y: False
+                do_scroll_x: True
+                bar_width: 2
+
+                GridLayout:
+                    id: time_slots_grid
+                    rows: 1
+                    size_hint_x: None
+                    width: self.minimum_width
+                    spacing: '8dp'
+
+            Label:
+                text: "DURATION"
+                color: THEME.brown
+                bold: True
+                font_size: '12sp'
+                size_hint_y: None
+                height: '20dp'
+                halign: 'left'
+                text_size: self.size
+
+            BoxLayout:
+                id: duration_box
+                size_hint_y: None
+                height: '40dp'
+                spacing: '10dp'
+
+            Label:
+                text: root.status_message
+                color: THEME.green if root.can_confirm else THEME.brown
+                bold: True
+                font_size: '13sp'
+                size_hint_y: None
+                height: '26dp'
+                halign: 'center'
+                text_size: self.size
+
+            GridLayout:
+                id: tables_grid
+                cols: 2
+                spacing: '10dp'
+                padding: [0, 4]
+
+            Button:
+                text: "CONFIRM BOOKING"
+                size_hint_y: None
+                height: '50dp'
+                background_normal: ''
+                background_color: THEME.brown if root.can_confirm else THEME.disabled
+                color: 1, 1, 1, 1
+                bold: True
+                disabled: not root.can_confirm
+                on_release: root.confirm_booking()

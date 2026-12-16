@@ -1,0 +1,220 @@
+#:import THEME app.ui.theme.THEME
+
+<BackButton>:
+    text: "‹"
+    font_size: '34sp'
+    size_hint: None, None
+    size: '44dp', '44dp'
+    background_normal: ''
+    background_color: 0, 0, 0, 0
+    color: THEME.brown
+    bold: True
+    canvas.before:
+        Color:
+            rgba: THEME.surface_muted if self.state == 'down' else (0, 0, 0, 0)
+        Ellipse:
+            pos: self.pos
+            size: self.size
+
+<NavMenuDropdown>:
+    auto_width: False
+    width: '220dp'
+
+    BoxLayout:
+        orientation: 'vertical'
+        size_hint_y: None
+        height: self.minimum_height
+        spacing: '2dp'
+        canvas.before:
+            Color:
+                rgba: THEME.brown
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        NavButton:
+            text: "BOOK A TABLE"
+            on_release: root.navigate_to("reservation")
+        NavButton:
+            text: "FOOD & DRINKS"
+            on_release: root.navigate_to("menu")
+        NavButton:
+            text: "YOUR ORDER"
+            on_release: root.navigate_to("cart")
+        NavButton:
+            text: "LOG OUT"
+            background_color: THEME.danger
+            on_release: root.logout()
+
+<CartBadgeButton>:
+    size_hint: None, None
+    size: '64dp', '42dp'
+    background_normal: ''
+    background_color: THEME.green
+    color: 1, 1, 1, 1
+    bold: True
+    font_size: '13sp'
+    text: f"Cart ({self.badge_text})"
+
+<CategoryHeader>:
+    size_hint_y: None
+    height: '44dp'
+    padding: [16, 0]
+    canvas.before:
+        Color:
+            rgba: THEME.brown
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    Label:
+        text: root.title
+        color: THEME.gold
+        bold: True
+        font_size: '14sp'
+        halign: 'left'
+        valign: 'middle'
+        text_size: self.size
+
+<ProductCard>:
+    orientation: 'horizontal'
+    size_hint_y: None
+    height: '88dp'
+    padding: [16, 10]
+    spacing: '10dp'
+    canvas.before:
+        Color:
+            rgba: THEME.surface_white
+        Rectangle:
+            pos: self.pos
+            size: self.size
+        Color:
+            rgba: THEME.surface_muted
+        Line:
+            points: [self.x, self.y, self.right, self.y]
+            width: 1
+
+    BoxLayout:
+        orientation: 'vertical'
+        spacing: '2dp'
+        Label:
+            text: root.name
+            color: THEME.text_primary
+            bold: True
+            font_size: '15sp'
+            halign: 'left'
+            valign: 'middle'
+            text_size: self.width, None
+        Label:
+            text: root.description
+            color: THEME.text_secondary
+            font_size: '12sp'
+            halign: 'left'
+            valign: 'middle'
+            text_size: self.width, None
+        Label:
+            text: root.price_text
+            color: THEME.green
+            bold: True
+            font_size: '14sp'
+            halign: 'left'
+            valign: 'middle'
+            text_size: self.width, None
+
+    Button:
+        text: "+"
+        size_hint: None, None
+        size: '44dp', '44dp'
+        pos_hint: {'center_y': 0.5}
+        background_normal: ''
+        background_color: THEME.green
+        color: 1, 1, 1, 1
+        bold: True
+        font_size: '20sp'
+        on_release: if root.add_callback: root.add_callback(root)
+
+<CartItemRow>:
+    orientation: 'horizontal'
+    size_hint_y: None
+    height: '68dp'
+    padding: [14, 8]
+    spacing: '8dp'
+    canvas.before:
+        Color:
+            rgba: THEME.surface_white
+        Rectangle:
+            pos: self.pos
+            size: self.size
+        Color:
+            rgba: THEME.surface_muted
+        Line:
+            points: [self.x, self.y, self.right, self.y]
+            width: 1
+
+    BoxLayout:
+        orientation: 'vertical'
+        size_hint_x: 0.52
+        Label:
+            text: root.name
+            color: THEME.text_primary
+            bold: True
+            font_size: '14sp'
+            halign: 'left'
+            valign: 'middle'
+            text_size: self.size
+        Label:
+            text: root.unit_price_text
+            color: THEME.text_secondary
+            font_size: '12sp'
+            halign: 'left'
+            valign: 'middle'
+            text_size: self.size
+
+    BoxLayout:
+        size_hint_x: 0.28
+        spacing: '4dp'
+        padding: [0, 8]
+        Button:
+            text: "-"
+            background_normal: ''
+            background_color: THEME.surface_muted
+            color: THEME.text_primary
+            bold: True
+            on_release: if root.decrement_callback: root.decrement_callback(root)
+        Label:
+            text: str(root.quantity)
+            color: THEME.text_primary
+            bold: True
+        Button:
+            text: "+"
+            background_normal: ''
+            background_color: THEME.green
+            color: 1, 1, 1, 1
+            bold: True
+            on_release: if root.increment_callback: root.increment_callback(root)
+
+    Label:
+        text: root.subtotal_text
+        color: THEME.green
+        bold: True
+        font_size: '14sp'
+        halign: 'right'
+        valign: 'middle'
+        size_hint_x: 0.20
+        text_size: self.size
+
+<TableButton>:
+    font_size: '14sp'
+    bold: True
+    background_normal: ''
+    color: 1, 1, 1, 1
+    background_color:
+        THEME.danger if self.state_name == "reserved" else \
+        (THEME.amber if self.state_name == "selected" else THEME.green)
+
+<SlotChipButton>:
+    font_size: '13sp'
+    bold: True
+    background_normal: ''
+    color: 1, 1, 1, 1
+    background_color: THEME.green if self.selected == "1" else THEME.brown
