@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juno Kitchen | Live Display</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --juno-brown: #3e2b26;
+            --juno-green: #4a6741;
+            --juno-gold: #c5a059;
+            --bg-cream: #f9f7f2;
+            --card-bg: #ffffff;
+            --text-dark: #2c2c2c;
+        }
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 20px;
+            background-image: radial-gradient(#e0ded8 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        header {
+            text-align: center;
+            padding: 20px 0;
+            margin-bottom: 32px;
+            border-bottom: 3px solid var(--juno-gold);
+            background-color: var(--juno-brown);
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.3em;
+            margin: 0;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .subtitle {
+            font-size: 0.9em;
+            letter-spacing: 3px;
+            color: var(--juno-gold);
+            margin-top: 6px;
+        }
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .order-card {
+            background: var(--card-bg);
+            width: 320px;
+            border-radius: 12px;
+            border-top: 6px solid var(--juno-green);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .card-header {
+            background-color: #f4f4f4;
+            padding: 14px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .masa {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: var(--juno-brown);
+        }
+        .ora {
+            background: #e0e0e0;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            font-weight: bold;
+            color: #444;
+        }
+        .card-body {
+            padding: 18px;
+            flex-grow: 1;
+        }
+        .order-title {
+            margin: 0 0 10px 0;
+            color: var(--juno-brown);
+            font-size: 1.05em;
+            background: #f8f9fa;
+            padding: 6px;
+            border-radius: 4px;
+            text-align: center;
+        }
+        ul {
+            list-style: none;
+            padding: 0 0 0 10px;
+            margin: 12px 0;
+            border-left: 3px solid #eee;
+        }
+        li {
+            margin-bottom: 6px;
+            font-size: 0.95em;
+        }
+        .card-total {
+            text-align: right;
+            font-weight: bold;
+            color: var(--juno-green);
+            margin-top: 8px;
+        }
+        .btn-ready {
+            background-color: var(--juno-green);
+            color: white;
+            border: none;
+            padding: 11px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            margin-top: 10px;
+        }
+        .btn-ready:hover {
+            background-color: var(--juno-brown);
+        }
+        .empty-msg {
+            text-align: center;
+            color: #888;
+            font-style: italic;
+            font-size: 1.4em;
+            font-family: 'Playfair Display', serif;
+            margin-top: 40px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Juno Wine Garden</h1>
+        <div class="subtitle">KITCHEN DISPLAY SYSTEM</div>
+    </header>
+
+    <div id="orders-container" class="container"></div>
+
+    <script>
+        async function fetchPendingOrders() {
+            const container = document.getElementById('orders-container');
+            try {
+                const response = await fetch('/api/orders?status=pending');
+                if (!response.ok) throw new Error('API error');
+                const data = await response.json();
+                renderOrders(data.orders || []);
+            } catch (err) {
+                container.innerHTML = '';
+                const msg = document.createElement('div');
+                msg.className = 'empty-msg';
+                msg.textContent = 'Nu se poate contacta serverul API.';
+                container.appendChild(msg);
+            }
+        }
+
+        function renderOrders(orders) {
+            const container = document.getElementById('orders-container');
+            container.innerHTML = '';
+
+            if (!orders.length) {
+                const empty = document.createElement('div');
+                empty.className = 'empty-msg';
+                empty.textContent = 'Fără comenzi active.';
+                container.appendChild(empty);
+                return;
+            }
+
+            orders.slice().reverse().forEach(order => {
+                const card = document.createElement('div');
+                card.className = 'order-card';
+
+                const header = document.createElement('div');
+                header.className = 'card-header';
+
+                const tableEl = document.createElement('span');
+                tableEl.className = 'masa';
+                tableEl.textContent = order.table || order.masa || 'Bar / Walk-in';
+
+                const timeEl = document.createElement('span');
+                timeEl.className = 'ora';
+                timeEl.textContent = order.created_at || order.data || '';
+
+                header.appendChild(tableEl);
+                header.appendChild(timeEl);
+
+                const body = document.createElement('div');
+                body.className = 'card-body';
+
+                const title = document.createElement('h4');
+                title.className = 'order-title';
+                title.textContent = `Comanda #${order.id}`;
+
+                const list = document.createElement('ul');
+                (order.items || order.produse || []).forEach(item => {
+                    const li = document.createElement('li');
+                    const qty = item.quantity || 1;
+                    li.textContent = `• ${qty}x ${item.nume}`;
+                    list.appendChild(li);
+                });
+
+                const total = document.createElement('div');
+                total.className = 'card-total';
+                total.textContent = `Total: ${order.total} RON`;
+
+                const btn = document.createElement('button');
+                btn.className = 'btn-ready';
+                btn.textContent = 'MARCHEAZĂ CA GATA';
+                btn.addEventListener('click', () => markOrderReady(order.id, card));
+
+                body.appendChild(title);
+                body.appendChild(list);
+                body.appendChild(total);
+                body.appendChild(btn);
+
+                card.appendChild(header);
+                card.appendChild(body);
+                container.appendChild(card);
+            });
+        }
+
+        async function markOrderReady(orderId, cardEl) {
+            cardEl.style.opacity = '0.4';
+            try {
+                const res = await fetch(`/api/orders/${encodeURIComponent(orderId)}/ready`, {
+                    method: 'POST'
+                });
+                if (res.ok) {
+                    await fetchPendingOrders();
+                } else {
+                    cardEl.style.opacity = '1';
+                }
+            } catch (err) {
+                cardEl.style.opacity = '1';
+                alert('Eroare la actualizarea comenzii.');
+            }
+        }
+
+        fetchPendingOrders();
+        setInterval(fetchPendingOrders, 5000);
+    </script>
+</body>
+</html>
